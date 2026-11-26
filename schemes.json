@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Фейковая служба безопасности банка",
+    "description": "Звонят или пишут от имени банка (Kaspi, Halyk, Jusan и др.), говорят о подозрительной операции или взломе.",
+    "signs": "срочность, просят код из SMS, данные карты, установить приложение, перевести деньги на «безопасный счёт».",
+    "name_en": "Fake bank security service",
+    "description_en": "Someone calls or messages on behalf of a bank (Kaspi, Halyk, Jusan, etc.) about a suspicious transaction or a hack.",
+    "signs_en": "urgency, asks for an SMS code or card details, asks you to install an app or move money to a 'safe account'."
+  },
+  {
+    "name": "Дропперство",
+    "description": "Студенту предлагают «лёгкие деньги» за то, чтобы оформить карту или принимать и переводить деньги для других.",
+    "signs": "платят за открытие карты или счёта, просят передать карту, логин или доступ к Kaspi/банку. Это соучастие в мошенничестве, грозит уголовная ответственность.",
+    "name_en": "Dropping (renting out your card or account)",
+    "description_en": "A student is offered easy money for opening a card or account, or for receiving and forwarding money for others.",
+    "signs_en": "payment for opening a card or account, asks you to hand over the card, login or access to Kaspi or your bank. This is complicity in fraud and carries criminal liability."
+  },
+  {
+    "name": "Фейковая подработка и онлайн-заработок",
+    "description": "Предложение удалённой работы с высокой оплатой: лайки, отзывы, задания в Telegram, инвестиции.",
+    "signs": "высокий доход без опыта, просят предоплату или «взнос», общение только в мессенджере, первые маленькие выплаты для доверия.",
+    "name_en": "Fake side job or online earnings",
+    "description_en": "An offer of remote work with high pay: likes, reviews, Telegram tasks, investments.",
+    "signs_en": "high income without experience, asks for a prepayment or 'fee', chats only in a messenger, small first payouts to build trust."
+  },
+  {
+    "name": "Фишинг под eGov, Kaspi, налоговую",
+    "description": "Ссылка на поддельный сайт или приложение, которое выглядит как eGov, Kaspi, банк, ЦОН, KGD.",
+    "signs": "странный домен, ссылка в SMS или мессенджере, просьба войти по ИИН и паролю, срочный штраф или выплата.",
+    "name_en": "Phishing (eGov, Kaspi, tax service)",
+    "description_en": "A link to a fake website or app that imitates eGov, Kaspi, a bank, a PSC or the tax committee.",
+    "signs_en": "odd domain, link in an SMS or messenger, asks you to log in with IIN and password, urgent fine or payout."
+  },
+  {
+    "name": "Фейковая посылка или доставка",
+    "description": "Сообщение о посылке, которую нужно оплатить или подтвердить по ссылке.",
+    "signs": "неизвестная ссылка, просят доплатить за доставку, ввести данные карты.",
+    "name_en": "Fake parcel or delivery",
+    "description_en": "A message about a parcel that you must pay for or confirm via a link.",
+    "signs_en": "unknown link, asks for an extra delivery fee or your card details."
+  },
+  {
+    "name": "Взлом аккаунта и просьба занять денег",
+    "description": "Мошенник пишет с аккаунта друга или родственника в Telegram, WhatsApp, Instagram и просит срочно перевести деньги.",
+    "signs": "срочная просьба занять, нет голоса или видео, номер карты чужого человека. Нужно перезвонить знакомому по обычному номеру.",
+    "name_en": "Hacked account asking to borrow money",
+    "description_en": "A scammer writes from a friend's or relative's Telegram, WhatsApp or Instagram account and asks for urgent money.",
+    "signs_en": "urgent request to borrow, no voice or video, a stranger's card number. Call the person on their usual number."
+  },
+  {
+    "name": "Фейковые «правоохранители»",
+    "description": "Звонок от «следователя», «прокуратуры», «КНБ» с угрозой уголовного дела.",
+    "signs": "давление, запрет рассказывать другим, требование перевести деньги или назвать данные. Настоящие органы не требуют переводов по телефону.",
+    "name_en": "Fake law enforcement officers",
+    "description_en": "A call from an 'investigator', 'prosecutor's office' or 'national security' threatening a criminal case.",
+    "signs_en": "pressure, a ban on telling anyone, demands to transfer money or give data. Real authorities don't demand transfers by phone."
+  },
+  {
+    "name": "Мошенничество при аренде жилья",
+    "description": "Объявление об аренде квартиры по низкой цене, хозяин просит предоплату без показа.",
+    "signs": "цена ниже рынка, хозяин «за границей», просит залог заранее, нет договора и документов на жильё.",
+    "name_en": "Rental housing scam",
+    "description_en": "An ad for a cheap apartment; the 'owner' asks for a prepayment without a viewing.",
+    "signs_en": "price below market, owner 'abroad', asks for a deposit upfront, no contract or ownership documents."
+  },
+  {
+    "name": "Фейковые розыгрыши и выплаты",
+    "description": "«Вы выиграли приз» или «вам положена выплата от государства».",
+    "signs": "нужно оплатить комиссию, ввести данные карты или перейти по ссылке.",
+    "name_en": "Fake giveaways and payouts",
+    "description_en": "'You won a prize' or 'you are entitled to a government payout'.",
+    "signs_en": "you must pay a fee, enter card details or follow a link."
+  },
+  {
+    "name": "Покупка и продажа на OLX, Kaspi Объявления, Instagram",
+    "description": "Мошенник просит предоплату или ссылку для «безопасной сделки» и «оплаты» от покупателя.",
+    "signs": "уходит из площадки в мессенджер, присылает ссылку для получения денег, просит данные карты и код из SMS.",
+    "name_en": "Scams when buying and selling (OLX, Kaspi ads, Instagram)",
+    "description_en": "The scammer asks for a prepayment or sends a link for a 'safe deal' or 'payment' from the buyer.",
+    "signs_en": "moves you from the platform to a messenger, sends a link to receive money, asks for card data and the SMS code."
+  },
+  {
+    "name": "Шантаж и сексторшн",
+    "description": "Угрожают опубликовать фото или переписку, требуют деньги.",
+    "signs": "давление и угрозы. Платить нельзя, нужно сохранить доказательства, заблокировать и обратиться в полицию.",
+    "name_en": "Blackmail and sextortion",
+    "description_en": "Threats to publish photos or messages unless you pay.",
+    "signs_en": "pressure and threats. Don't pay: keep the evidence, block the person and contact the police."
+  },
+  {
+    "name": "Вредоносное приложение (APK) из чата",
+    "description": "В Telegram или WhatsApp присылают файл .apk под видом «проверки выплаты», «госуслуг», «документов» или «фото». После установки вирус читает SMS-коды, видит экран и даёт мошенникам доступ к банковским приложениям.",
+    "signs": "файл с расширением .apk в чате, просьба «установить для получения выплаты или проверки», сообщение от незнакомца или от знакомого с взломанным аккаунтом.",
+    "name_en": "Malicious app (APK) from a chat",
+    "description_en": "A file with the .apk extension is sent in Telegram or WhatsApp as a 'payout check', 'government service', 'documents' or 'photos'. Once installed, the malware reads SMS codes, sees your screen and gives scammers access to banking apps.",
+    "signs_en": "an .apk file in a chat, a request to 'install it to receive a payout or verification', a message from a stranger or from a friend whose account was hacked."
+  }
+]

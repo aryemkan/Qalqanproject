@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qalqan — Безопасный кампус</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<style>
+  :root {
+    --bg: #f4f6f9; --card: #ffffff; --text: #1a202c; --muted: #64748b;
+    --line: #e2e8f0; --accent: #2b6cb0; --danger: #c53030;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #11151b; --card: #1a2029; --text: #e6e9ee; --muted: #94a3b8; --line: #2a3340; --accent: #63b3ed; --danger: #fc8181; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; background: var(--card); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 18px; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  #sosBanner { display: none; background: var(--danger); color: #fff; padding: 10px 20px; font-weight: 600; }
+  main { padding: 16px 20px 28px; max-width: 1400px; margin: 0 auto; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .stat b { display: block; font-size: 24px; }
+  .stat span { color: var(--muted); font-size: 13px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  select, button, .chip { font: inherit; }
+  select, .btn { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; cursor: pointer; text-decoration: none; font-size: 14px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font-size: 13px; cursor: pointer; user-select: none; }
+  .chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .chip.off { opacity: .4; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  #map { height: 560px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
+  #mapMsg { padding: 20px; color: var(--muted); }
+  .list { background: var(--card); border: 1px solid var(--line); border-radius: 12px; max-height: 560px; overflow: auto; }
+  .item { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .item:last-child { border-bottom: 0; }
+  .item .top { display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+  .badge { display: inline-block; color: #fff; border-radius: 6px; padding: 2px 7px; font-size: 12px; font-weight: 600; }
+  .item .place { font-weight: 600; margin: 6px 0 2px; }
+  .item .txt { font-size: 14px; white-space: pre-wrap; word-break: break-word; }
+  .item select { margin-top: 8px; padding: 4px 6px; font-size: 13px; }
+  .empty { padding: 24px; color: var(--muted); text-align: center; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 12px; }
+
+  .tabs { display: flex; gap: 8px; padding: 10px 20px 0; max-width: 1400px; margin: 0 auto; }
+  .tab { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; cursor: pointer; font-size: 14px; }
+  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .panel h3 { margin: 0 0 10px; font-size: 15px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin: 7px 0; font-size: 13px; }
+  .bar-label { width: 44%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-track { flex: 1; background: var(--line); height: 14px; border-radius: 7px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 7px; }
+  .bar-num { width: 38px; text-align: right; color: var(--muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+  svg text { fill: var(--muted); font-size: 11px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>🛡 Qalqan — Безопасный кампус</h1>
+    <div class="sub">Анонимные обращения студентов и SOS-сигналы. Обновляется каждые 15 секунд.</div>
+  </div>
+  <div class="sub" id="updated">—</div>
+</header>
+<div id="sosBanner"></div>
+<nav class="tabs"><button class="tab active" id="tabCampus">🏫 Кампус</button><button class="tab" id="tabThreats">🛡 Угрозы</button></nav>
+<main id="tab-campus">
+  <section class="stats" id="stats"></section>
+  <section class="toolbar">
+    <select id="days">
+      <option value="1">За 24 часа</option>
+      <option value="7" selected>За 7 дней</option>
+      <option value="30">За 30 дней</option>
+      <option value="">За всё время</option>
+    </select>
+    <select id="status">
+      <option value="">Все статусы</option>
+      <option value="new">Новые</option>
+      <option value="working">В работе</option>
+      <option value="done">Решённые</option>
+      <option value="hidden">Скрытые</option>
+    </select>
+    <span id="chips"></span>
+    <button class="btn" id="heatBtn">🔥 Тепловая карта: выкл</button>
+    <a class="btn" id="exportLink" href="#">⬇️ CSV</a>
+  </section>
+  <section class="grid">
+    <div id="map"><div id="mapMsg">Загружаю карту…</div></div>
+    <div class="list" id="list"></div>
+  </section>
+  <p class="note">Данные анонимны: здесь нет информации о том, кто отправил обращение. Карта требует интернета (подложка OpenStreetMap).</p>
+</main>
+<main id="tab-threats" style="display:none">
+  <section class="toolbar">
+    <select id="tdays">
+      <option value="7" selected>За 7 дней</option>
+      <option value="30">За 30 дней</option>
+      <option value="1">За 24 часа</option>
+      <option value="">За всё время</option>
+    </select>
+    <span class="sub" id="tupdated" style="color:var(--muted);font-size:13px"></span>
+  </section>
+  <section class="stats" id="tstats"></section>
+  <section class="grid2">
+    <div class="panel"><h3>Проверки по дням</h3><div id="chartDaily"></div><div class="legend" id="legendDaily"></div></div>
+    <div class="panel"><h3>Топ схем мошенничества</h3><div id="chartTop"></div></div>
+    <div class="panel"><h3>Уровень риска проверенных сообщений</h3><div id="chartRisk"></div></div>
+    <div class="panel"><h3>Что проверяют студенты</h3><div id="chartKind"></div></div>
+  </section>
+  <p class="note">Только анонимная статистика: тип проверки, уровень риска и язык. Содержимое сообщений не хранится.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
+<script>
+const CFG = __CONFIG__;
+const KINDS = {
+  dark:   { l: "Тёмное место",    c: "#805ad5", w: 0.6 },
+  broken: { l: "Поломка",         c: "#dd6b20", w: 0.4 },
+  bully:  { l: "Буллинг",         c: "#e53e3e", w: 0.9 },
+  theft:  { l: "Кража / подозрит.", c: "#3182ce", w: 0.7 },
+  other:  { l: "Другое",          c: "#718096", w: 0.3 },
+  sos:    { l: "SOS",             c: "#c53030", w: 1.0 }
+};
+const STATUS = { new: "Новое", working: "В работе", done: "Решено", hidden: "Скрыто" };
+
+let KEY = new URLSearchParams(location.search).get("key") || sessionStorage.getItem("qkey") || "";
+if (!KEY) KEY = prompt("Ключ доступа (DASHBOARD_KEY из .env):") || "";
+sessionStorage.setItem("qkey", KEY);
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const enabledKinds = new Set(Object.keys(KINDS));
+let items = [], heatOn = false, map = null, markers = null, heat = null;
+
+// ---- карта
+function initMap() {
+  if (!window.L) { $("mapMsg").textContent = "Не удалось загрузить карту (нужен интернет)."; return; }
+  $("map").innerHTML = "";
+  map = L.map("map").setView(CFG.center, CFG.zoom);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+  markers = L.layerGroup().addTo(map);
+}
+
+// ---- фильтры
+function chips() {
+  $("chips").innerHTML = "";
+  Object.entries(KINDS).forEach(([k, v]) => {
+    const el = document.createElement("span");
+    el.className = "chip" + (enabledKinds.has(k) ? "" : " off");
+    el.innerHTML = '<i style="background:' + v.c + '"></i>' + esc(v.l);
+    el.onclick = () => { enabledKinds.has(k) ? enabledKinds.delete(k) : enabledKinds.add(k); chips(); render(); };
+    $("chips").appendChild(el);
+  });
+}
+
+function visible() {
+  const st = $("status").value;
+  return items.filter((r) => enabledKinds.has(r.kind) && (st ? r.status === st : r.status !== "hidden"));
+}
+
+// ---- отрисовка
+function render() {
+  const rows = visible();
+  renderStats(rows);
+  renderMap(rows);
+  renderList(rows);
+  const open = items.filter((r) => r.kind === "sos" && r.status === "new");
+  const b = $("sosBanner");
+  if (open.length) { b.style.display = "block"; b.textContent = "🆘 Новых SOS-сигналов: " + open.length + ". Последний: " + (open[0].place || "место не указано"); }
+  else b.style.display = "none";
+}
+
+function renderStats(rows) {
+  const places = {};
+  rows.forEach((r) => { if (r.place) places[r.place] = (places[r.place] || 0) + 1; });
+  const top = Object.entries(places).sort((a, b) => b[1] - a[1])[0];
+  const cards = [
+    [rows.length, "обращений в выборке"],
+    [rows.filter((r) => r.status === "new").length, "новых"],
+    [rows.filter((r) => r.kind === "sos").length, "SOS-сигналов"],
+    [rows.filter((r) => r.status === "done").length, "решено"],
+    [top ? top[0] : "—", top ? "самое «горячее» место (" + top[1] + ")" : "самое «горячее» место"]
+  ];
+  $("stats").innerHTML = cards.map((c) => '<div class="stat"><b>' + esc(c[0]) + "</b><span>" + esc(c[1]) + "</span></div>").join("");
+}
+
+function renderMap(rows) {
+  if (!map) return;
+  markers.clearLayers();
+  if (heat) { map.removeLayer(heat); heat = null; }
+  const pts = [];
+  rows.forEach((r) => {
+    if (r.lat == null || r.lon == null) return;
+    const k = KINDS[r.kind] || KINDS.other;
+    pts.push([r.lat, r.lon, k.w]);
+    if (heatOn) return;
+    const m = L.circleMarker([r.lat, r.lon], { radius: r.kind === "sos" ? 11 : 8, color: "#fff", weight: 2, fillColor: k.c, fillOpacity: 0.9 });
+    const box = document.createElement("div");
+    const t = document.createElement("b"); t.textContent = "№" + r.id + " · " + k.l; box.appendChild(t);
+    const p = document.createElement("div"); p.textContent = r.place || ""; box.appendChild(p);
+    if (r.text) { const x = document.createElement("div"); x.textContent = r.text; box.appendChild(x); }
+    m.bindPopup(box);
+    m.addTo(markers);
+  });
+  if (heatOn && window.L && L.heatLayer && pts.length) heat = L.heatLayer(pts, { radius: 28, blur: 22 }).addTo(map);
+}
+
+function when(ts) { return new Date(ts * 1000).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); }
+
+function renderList(rows) {
+  const box = $("list");
+  box.innerHTML = "";
+  if (!rows.length) { box.innerHTML = '<div class="empty">Обращений пока нет</div>'; return; }
+  rows.slice(0, 100).forEach((r) => {
+    const k = KINDS[r.kind] || KINDS.other;
+    const el = document.createElement("div");
+    el.className = "item";
+    el.innerHTML =
+      '<div class="top"><span class="badge" style="background:' + k.c + '">' + esc(k.l) + "</span><span>№" + r.id + " · " + esc(when(r.ts)) + "</span></div>" +
+      '<div class="place">' + esc(r.place || "место не указано") + (r.photo ? " 📷" : "") + "</div>" +
+      (r.text ? '<div class="txt">' + esc(r.text) + "</div>" : "");
+    const sel = document.createElement("select");
+    Object.entries(STATUS).forEach(([v, l]) => { const o = document.createElement("option"); o.value = v; o.textContent = l; if (v === r.status) o.selected = true; sel.appendChild(o); });
+    sel.onchange = () => setStatus(r.id, sel.value);
+    el.appendChild(sel);
+    el.onclick = (e) => { if (e.target !== sel && map && r.lat != null) map.setView([r.lat, r.lon], 18); };
+    box.appendChild(el);
+  });
+}
+
+// ---- данные
+async function load() {
+  try {
+    const d = $("days").value;
+    const res = await fetch("/api/incidents?key=" + encodeURIComponent(KEY) + (d ? "&days=" + d : ""));
+    if (res.status === 401) {
+      $("updated").textContent = "Неверный ключ доступа";
+      sessionStorage.removeItem("qkey");
+      const k = prompt("Неверный ключ. Введи DASHBOARD_KEY из .env:");
+      if (k) { KEY = k; sessionStorage.setItem("qkey", KEY); $("exportLink").href = "/api/export.csv?key=" + encodeURIComponent(KEY); load(); }
+      return;
+    }
+    items = (await res.json()).items;
+    $("updated").textContent = "Обновлено: " + new Date().toLocaleTimeString("ru-RU");
+    render();
+  } catch (e) { $("updated").textContent = "Нет связи с ботом"; }
+}
+
+async function setStatus(id, status) {
+  await fetch("/api/status", { method: "POST", headers: { "Content-Type": "application/json", "X-Key": KEY }, body: JSON.stringify({ id, status }) });
+  load();
+}
+
+$("days").onchange = load;
+$("status").onchange = render;
+$("heatBtn").onclick = () => { heatOn = !heatOn; $("heatBtn").textContent = "🔥 Тепловая карта: " + (heatOn ? "вкл" : "выкл"); render(); };
+$("exportLink").href = "/api/export.csv?key=" + encodeURIComponent(KEY);
+chips();
+initMap();
+load();
+setInterval(load, 15000);
+
+// ================= вкладка «Угрозы» =================
+const KIND_L = { text: "Текст", image: "Скриншот / фото", voice: "Голосовое", qr: "QR-код", apk: "APK-файл", law: "Юр. вопрос", law_card: "Юр. карточка" };
+const RISK = { high: { l: "Высокий", c: "#e53e3e" }, medium: { l: "Средний", c: "#dd6b20" }, low: { l: "Низкий", c: "#38a169" }, unknown: { l: "Не определён", c: "#a0aec0" } };
+const LANG_L = { ru: "Русский", kk: "Қазақша", en: "English" };
+
+function mk(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function barRows(box, rows, colorFn) {
+  box.innerHTML = "";
+  if (!rows.length) { box.appendChild(mk("div", "empty", "Нет данных")); return; }
+  const max = Math.max(...rows.map((r) => r.n), 1);
+  rows.forEach((r) => {
+    const row = mk("div", "bar-row");
+    const label = mk("div", "bar-label", r.label); label.title = r.label; row.appendChild(label);
+    const track = mk("div", "bar-track"); const fill = mk("div", "bar-fill");
+    fill.style.width = (r.n / max * 100) + "%"; fill.style.background = colorFn ? colorFn(r) : "var(--accent)";
+    track.appendChild(fill); row.appendChild(track); row.appendChild(mk("div", "bar-num", String(r.n)));
+    box.appendChild(row);
+  });
+}
+
+function dailyChart(box, legend, daily) {
+  box.innerHTML = ""; legend.innerHTML = "";
+  if (!daily.length) { box.appendChild(mk("div", "empty", "Нет данных")); return; }
+  const NS = "http://www.w3.org/2000/svg", W = 600, H = 230, PX = 24, PT = 22, PB = 26;
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.style.width = "100%";
+  const max = Math.max(...daily.map((d) => d.total), 1), step = (W - 2 * PX) / daily.length, bw = Math.min(42, step * 0.7);
+  const every = Math.ceil(daily.length / 8);
+  daily.forEach((d, i) => {
+    const x = PX + i * step + (step - bw) / 2; let y = H - PB;
+    ["low", "medium", "high", "unknown"].forEach((k) => {
+      const h = d[k] / max * (H - PT - PB);
+      if (h > 0) { const r = document.createElementNS(NS, "rect"); r.setAttribute("x", x); r.setAttribute("y", y - h); r.setAttribute("width", bw); r.setAttribute("height", h); r.setAttribute("fill", RISK[k].c); r.setAttribute("rx", 2); svg.appendChild(r); y -= h; }
+    });
+    const t = document.createElementNS(NS, "text"); t.setAttribute("x", x + bw / 2); t.setAttribute("y", y - 5); t.setAttribute("text-anchor", "middle"); t.textContent = d.total; svg.appendChild(t);
+    if (i % every === 0) { const l = document.createElementNS(NS, "text"); l.setAttribute("x", x + bw / 2); l.setAttribute("y", H - 8); l.setAttribute("text-anchor", "middle"); l.textContent = d.d.slice(5); svg.appendChild(l); }
+  });
+  box.appendChild(svg);
+  Object.entries(RISK).forEach(([k, v]) => { const s = mk("span"); const i = mk("i"); i.style.background = v.c; s.appendChild(i); s.appendChild(document.createTextNode(v.l)); legend.appendChild(s); });
+}
+
+function renderThreats(t) {
+  const riskTotal = Object.values(t.risk).reduce((a, b) => a + b, 0);
+  const high = t.risk.high || 0;
+  const cards = [
+    [riskTotal, "проверок сообщений"],
+    [riskTotal ? Math.round(high / riskTotal * 100) + "%" : "—", "с высоким риском"],
+    [t.reports.unique, "номеров, карт и ссылок в базе жалоб"],
+    [t.users.subscribed + " / " + t.users.total, "подписаны на предупреждения / всего"],
+    [t.quiz, "участников тренажёра"]
+  ];
+  $("tstats").innerHTML = "";
+  cards.forEach((c) => { const el = mk("div", "stat"); el.appendChild(mk("b", null, String(c[0]))); el.appendChild(mk("span", null, c[1])); $("tstats").appendChild(el); });
+  dailyChart($("chartDaily"), $("legendDaily"), t.daily);
+  barRows($("chartTop"), t.top.map((x) => ({ label: x.name, n: x.n })), () => "#e53e3e");
+  barRows($("chartRisk"), ["high", "medium", "low", "unknown"].filter((k) => t.risk[k]).map((k) => ({ label: RISK[k].l, n: t.risk[k], k })), (r) => RISK[r.k].c);
+  barRows($("chartKind"), Object.entries(t.by_kind).map(([k, n]) => ({ label: KIND_L[k] || k, n })), null);
+}
+
+async function loadThreats() {
+  try {
+    const d = $("tdays").value;
+    const res = await fetch("/api/threats?key=" + encodeURIComponent(KEY) + (d ? "&days=" + d : ""));
+    if (res.status === 401) { $("tupdated").textContent = "Неверный ключ доступа"; return; }
+    renderThreats(await res.json());
+    $("tupdated").textContent = "Обновлено: " + new Date().toLocaleTimeString("ru-RU");
+  } catch (e) { $("tupdated").textContent = "Нет связи с ботом"; }
+}
+
+function showTab(name) {
+  $("tab-campus").style.display = name === "campus" ? "" : "none";
+  $("tab-threats").style.display = name === "threats" ? "" : "none";
+  $("tabCampus").classList.toggle("active", name === "campus");
+  $("tabThreats").classList.toggle("active", name === "threats");
+  if (name === "threats") loadThreats();
+  if (name === "campus" && map) setTimeout(() => map.invalidateSize(), 50);
+}
+$("tabCampus").onclick = () => showTab("campus");
+$("tabThreats").onclick = () => showTab("threats");
+$("tdays").onchange = loadThreats;
+setInterval(() => { if ($("tab-threats").style.display !== "none") loadThreats(); }, 30000);
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[Unit]
+Description=Qalqan Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/qalqan
+ExecStart=/home/ubuntu/qalqan/venv/bin/python bot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

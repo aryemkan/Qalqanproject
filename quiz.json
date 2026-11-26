@@ -1,0 +1,170 @@
+[
+  {
+    "id": "q1",
+    "scam": true,
+    "text": {
+      "ru": "Служба безопасности Kaspi: по вашей карте подозрительная операция на 450 000 ₸. Чтобы отменить, назовите код из SMS.",
+      "kk": "Kaspi қауіпсіздік қызметі: картаңыз бойынша 450 000 ₸ күмәнді операция бар. Бас тарту үшін SMS-тағы кодты айтыңыз.",
+      "en": "Kaspi security service: suspicious transaction of 450,000 ₸ on your card. To cancel it, tell us the code from the SMS."
+    },
+    "explain": {
+      "ru": "Мошенничество. Банк никогда не просит код из SMS. Положи трубку и позвони в банк по номеру на карте.",
+      "kk": "Алаяқтық. Банк ешқашан SMS-тағы кодты сұрамайды. Тұтқаны қойып, картадағы нөмір бойынша банкке өзің қоңырау шал.",
+      "en": "Scam. A bank never asks for an SMS code. Hang up and call the bank yourself using the number on your card."
+    }
+  },
+  {
+    "id": "q2",
+    "scam": false,
+    "text": {
+      "ru": "(Ты только что сам вошёл в приложение банка) SMS: «Код входа 4821. Никому не сообщайте этот код».",
+      "kk": "(Сен банк қосымшасына жаңа ғана өзің кірдің) SMS: «Кіру коды 4821. Бұл кодты ешкімге айтпаңыз».",
+      "en": "(You just logged in to your bank app yourself) SMS: \"Login code 4821. Do not share this code with anyone.\""
+    },
+    "explain": {
+      "ru": "Настоящее. Это одноразовый код, который ты запросил сам. Мошенничество начинается, когда кто-то просит назвать этот код.",
+      "kk": "Шынайы. Бұл өзің сұраған бір реттік код. Біреу осы кодты айт деп сұраса, ол алаяқтық.",
+      "en": "Real. It's a one-time code you requested yourself. It becomes a scam when someone asks you to read it out."
+    }
+  },
+  {
+    "id": "q3",
+    "scam": true,
+    "text": {
+      "ru": "Нужны студенты на лёгкую подработку: открываешь карту в банке и принимаешь на неё переводы, 15 000 ₸ за карту. Пиши в Telegram.",
+      "kk": "Жеңіл жұмыс іздеген студенттер керек: банктен карта ашып, соған аударым қабылдайсың, әр картаға 15 000 ₸. Telegram-ға жаз.",
+      "en": "Students wanted for an easy side job: open a bank card and receive transfers on it, 15,000 ₸ per card. Message us on Telegram."
+    },
+    "explain": {
+      "ru": "Мошенничество: это дропперство. С 16.09.2025 за него есть статья 232-1 УК РК, наказание вплоть до лишения свободы. Не передавай карту и доступ никому.",
+      "kk": "Алаяқтық: бұл дропперлік. 2025 жылғы 16 қыркүйектен бастап ҚР ҚК-нің 232-1 бабы бойынша жауапкершілік бар, бас бостандығынан айыруға дейін. Картаңды немесе қолжетімділікті ешкімге берме.",
+      "en": "Scam: this is 'dropping'. Since 16 Sep 2025 Article 232-1 of the Criminal Code of Kazakhstan applies, up to imprisonment. Never hand over your card or account access."
+    }
+  },
+  {
+    "id": "q4",
+    "scam": true,
+    "text": {
+      "ru": "Ваша посылка задержана на таможне. Доплатите 390 ₸ по ссылке: kazpost-delivery.xyz",
+      "kk": "Сәлемдемеңіз кеденде ұсталды. 390 ₸ қосымша төлеңіз: kazpost-delivery.xyz",
+      "en": "Your parcel is held at customs. Pay an extra 390 ₸ via the link: kazpost-delivery.xyz"
+    },
+    "explain": {
+      "ru": "Фишинг. Странный домен (.xyz) и мелкая доплата нужны, чтобы ты ввёл данные карты. Статус посылок проверяй только в приложении службы доставки.",
+      "kk": "Фишинг. Күмәнді домен (.xyz) пен шағын қосымша төлем карта деректерін енгізу үшін қажет. Сәлемдеме мәртебесін тек жеткізу қызметінің қосымшасынан тексер.",
+      "en": "Phishing. The odd domain (.xyz) and tiny fee are there to get your card details. Check parcel status only in the delivery company's app."
+    }
+  },
+  {
+    "id": "q5",
+    "scam": false,
+    "text": {
+      "ru": "(Ты сам сделал заказ) «Ваш заказ №4521 передан курьеру. Доставка завтра с 10:00 до 14:00».",
+      "kk": "(Тапсырысты өзің бердің) «№4521 тапсырысыңыз курьерге берілді. Жеткізу ертең 10:00–14:00 аралығында».",
+      "en": "(You placed the order yourself) \"Your order #4521 has been handed to the courier. Delivery tomorrow 10:00-14:00.\""
+    },
+    "explain": {
+      "ru": "Скорее настоящее: нет ссылки, нет просьбы заплатить или назвать данные. Если же ты ничего не заказывал, проверь в приложении магазина.",
+      "kk": "Шынайы болуы ықтимал: сілтеме жоқ, төле немесе дерек айт деген өтініш жоқ. Ал ештеңе тапсырыс бермесең, дүкен қосымшасынан тексер.",
+      "en": "Most likely real: no link and no request for money or data. If you didn't order anything, check in the store's app."
+    }
+  },
+  {
+    "id": "q6",
+    "scam": true,
+    "text": {
+      "ru": "Привет! Я в больнице, карту потерял. Срочно переведи 20 000 ₸ на карту 4400 4300 1234 5678, завтра верну.",
+      "kk": "Сәлем! Мен ауруханадамын, картамды жоғалтып алдым. Шұғыл 4400 4300 1234 5678 картасына 20 000 ₸ аудар, ертең қайтарамын.",
+      "en": "Hi! I'm in the hospital and lost my card. Please urgently send 20,000 ₸ to card 4400 4300 1234 5678, I'll pay back tomorrow."
+    },
+    "explain": {
+      "ru": "Скорее всего это взломанный аккаунт друга. Сначала позвони ему голосом на обычный номер. Карта чужого человека — тревожный знак.",
+      "kk": "Көбіне бұл досыңның бұзылған аккаунты. Алдымен оған әдеттегі нөміріне қоңырау шал. Бөгде адамның картасы — қауіпті белгі.",
+      "en": "Most likely a hacked friend's account. Call them on their usual number first. A stranger's card number is a red flag."
+    }
+  },
+  {
+    "id": "q7",
+    "scam": true,
+    "text": {
+      "ru": "Гарантированный доход 30% в неделю! Вложи 50 000 ₸, наш бот торгует за тебя. Места ограничены.",
+      "kk": "Аптасына 30% кепілдендірілген табыс! 50 000 ₸ салыңыз, біздің бот сіз үшін сауда жасайды. Орын саны шектеулі.",
+      "en": "Guaranteed 30% income per week! Invest 50,000 ₸ and our bot trades for you. Limited spots."
+    },
+    "explain": {
+      "ru": "Мошенничество (лжеинвестиции). Гарантированного высокого дохода не бывает, а срочность и «ограниченные места» нужны, чтобы ты не успел подумать.",
+      "kk": "Алаяқтық (жалған инвестиция). Кепілдендірілген жоғары табыс болмайды, ал асықтыру мен «шектеулі орын» ойланбауың үшін қажет.",
+      "en": "Scam (fake investment). High guaranteed returns don't exist, and urgency with 'limited spots' is meant to stop you from thinking."
+    }
+  },
+  {
+    "id": "q8",
+    "scam": false,
+    "text": {
+      "ru": "Сообщение в чате твоей учебной группы от старосты: «Напоминание: завтра в 9:00 экзамен по физике, ауд. 305. Не забудьте студенческий».",
+      "kk": "Оқу тобыңның чатында старостадан хабарлама: «Еске салу: ертең сағат 9:00-де физикадан емтихан, 305 аудитория. Студенттік билетті ұмытпаңдар».",
+      "en": "A message in your study group chat from the group leader: \"Reminder: physics exam tomorrow at 9:00, room 305. Don't forget your student ID.\""
+    },
+    "explain": {
+      "ru": "Обычное сообщение: нет ссылок, денег и давления. Если же такое пишет незнакомый номер, уточни у куратора.",
+      "kk": "Қарапайым хабарлама: сілтеме, ақша және қысым жоқ. Ал егер оны бейтаныс нөмір жазса, куратордан нақтыла.",
+      "en": "A normal message: no links, money or pressure. If an unknown number sends it, confirm with your curator."
+    }
+  },
+  {
+    "id": "q9",
+    "scam": true,
+    "text": {
+      "ru": "Это следователь КНБ. На вас заведено дело. Никому не говорите и переведите деньги на защищённый счёт, иначе арестуем.",
+      "kk": "Бұл ҰҚК тергеушісі. Сізге қатысты іс қозғалды. Ешкімге айтпаңыз және ақшаны қорғалған шотқа аударыңыз, әйтпесе тұтқындаймыз.",
+      "en": "This is a national security investigator. A case has been opened against you. Tell no one and move your money to a protected account, or you'll be arrested."
+    },
+    "explain": {
+      "ru": "Мошенничество. Настоящие органы не требуют переводов по телефону и не просят молчать. Положи трубку и позвони 102.",
+      "kk": "Алаяқтық. Нағыз органдар телефон арқылы аударым талап етпейді және үндемеуді сұрамайды. Тұтқаны қойып, 102-ге қоңырау шал.",
+      "en": "Scam. Real authorities don't demand transfers by phone or ask for silence. Hang up and call 102."
+    }
+  },
+  {
+    "id": "q10",
+    "scam": true,
+    "text": {
+      "ru": "Сдаю 2-комнатную в центре Алматы за 90 000 ₸. Я за границей, ключи передаст курьер, нужна предоплата 90 000 ₸.",
+      "kk": "Алматы орталығында 2 бөлмелі пәтерді 90 000 ₸-ге жалға беремін. Мен шетелдемін, кілтті курьер береді, 90 000 ₸ алдын ала төлем керек.",
+      "en": "2-room apartment in central Almaty for 90,000 ₸. I'm abroad, a courier will hand over the keys, prepayment of 90,000 ₸ required."
+    },
+    "explain": {
+      "ru": "Мошенничество: цена ниже рынка, хозяин «за границей», предоплата без осмотра. Смотри квартиру лично и проверяй документы.",
+      "kk": "Алаяқтық: баға нарықтан төмен, ие «шетелде», қарамай-ақ алдын ала төлем. Пәтерді өзің барып көр және құжаттарын тексер.",
+      "en": "Scam: price below market, owner 'abroad', prepayment without a viewing. Visit in person and check the documents."
+    }
+  },
+  {
+    "id": "q11",
+    "scam": false,
+    "text": {
+      "ru": "Push от банковского приложения: «Платёж 3 200 ₸ в Magnum. Если это были не вы, позвоните по номеру на обратной стороне карты».",
+      "kk": "Банк қосымшасынан push: «Magnum-да 3 200 ₸ төлем. Егер бұл сіз болмасаңыз, картаның артындағы нөмірге қоңырау шалыңыз».",
+      "en": "Push from your bank app: \"Payment of 3,200 ₸ at Magnum. If this wasn't you, call the number on the back of your card.\""
+    },
+    "explain": {
+      "ru": "Настоящее уведомление: оно информирует об операции, не просит код и не даёт ссылок. Если платёж не твой, звони в банк по номеру с карты.",
+      "kk": "Шынайы хабарлама: ол операция туралы хабарлайды, код сұрамайды және сілтеме бермейді. Төлем сенікі болмаса, картадағы нөмір бойынша банкке қоңырау шал.",
+      "en": "A real notification: it informs you about a payment, asks for no code and gives no links. If it wasn't you, call the bank using the number on your card."
+    }
+  },
+  {
+    "id": "q12",
+    "scam": true,
+    "text": {
+      "ru": "Вы выиграли iPhone 16! Оплатите доставку 1 990 ₸ по ссылке, чтобы забрать приз.",
+      "kk": "Сіз iPhone 16 ұтып алдыңыз! Сыйлықты алу үшін жеткізуге 1 990 ₸ сілтеме арқылы төлеңіз.",
+      "en": "You won an iPhone 16! Pay 1,990 ₸ for delivery via the link to claim your prize."
+    },
+    "explain": {
+      "ru": "Мошенничество: за «приз» просят заплатить и ввести данные карты. Выиграть то, в чём не участвовал, нельзя.",
+      "kk": "Алаяқтық: «сыйлық» үшін төлеп, карта деректерін енгізуді сұрайды. Қатыспаған ойыныңда ұта алмайсың.",
+      "en": "Scam: you're asked to pay and enter card details for a 'prize'. You can't win something you never entered."
+    }
+  }
+]
